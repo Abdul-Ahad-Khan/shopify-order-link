@@ -1,0 +1,5 @@
+{
+  "masterKey": { "name": "master", "value": "demo-key-for-this-computer-only", "encrypted": false },
+  "functionKeys": [ { "name": "default", "value": "demo-key-for-this-computer-only", "encrypted": false } ],
+  "systemKeys": []
+}

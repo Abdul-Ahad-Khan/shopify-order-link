@@ -1,0 +1,41 @@
+### Open this file in Visual Studio or VS Code (REST Client extension) while the sample is running.
+### Watch http://localhost:7071/api/status?code=demo-key-for-this-computer-only and http://localhost:5080
+@shop = http://localhost:5080
+@link = http://localhost:7071
+@key = demo-key-for-this-computer-only
+
+### 1. An order with a discount, shipping and tax inside the prices, delivered three times. One invoice appears.
+POST {{shop}}/demo/orders?copies=3
+Content-Type: application/json
+
+{ "kind": "basket" }
+
+### 2. Refund one mug and the shipping. Put the order id from the answer above in the address.
+POST {{shop}}/demo/orders/5000000001/refunds
+Content-Type: application/json
+
+{ "quantity": 1, "shipping": true }
+
+### 3. The accounts are down for two calls. Send an order after this and watch it wait and then go in.
+POST {{shop}}/demo/accounting/trouble?kind=Down&times=2
+
+### 4. The accounts save the next invoice but answer with an error. Still only one invoice.
+POST {{shop}}/demo/accounting/trouble?kind=SavesThenFails&times=1
+
+### 5. An item the accounts don't know. The order appears under "Needs you".
+POST {{shop}}/demo/accounting/items/LAMP-07?blocked=true
+
+###
+POST {{shop}}/demo/orders
+Content-Type: application/json
+
+{ "price": 60, "sku": "LAMP-07" }
+
+### 6. Somebody adds the item to the accounts. Now press "Try again" on the status page.
+POST {{shop}}/demo/accounting/items/LAMP-07?blocked=false
+
+### 7. An order whose webhook gets lost. Press "Check now" on the status page and it is found.
+POST {{shop}}/demo/orders?lost=true
+Content-Type: application/json
+
+{ "price": 18 }

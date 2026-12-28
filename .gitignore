@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+node_modules/
+.azurite/
+TestResults/
+local.settings.json

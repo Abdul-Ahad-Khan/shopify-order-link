@@ -1,0 +1,33 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the tests
+        run: dotnet build tests/OrderLink.Tests
+      - name: Start everything
+        run: |
+          docker compose up --build --detach
+          curl --silent --output /dev/null --fail --retry 60 --retry-delay 2 --retry-all-errors "http://localhost:7071/api/status?code=demo-key-for-this-computer-only"
+      - name: Run all tests
+        env:
+          ORDERLINK_URL: http://localhost:7071
+          AZURITE_CONNECTION: UseDevelopmentStorage=true
+        run: dotnet test tests/OrderLink.Tests --no-build
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose logs --tail 200

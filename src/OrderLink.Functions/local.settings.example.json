@@ -1,0 +1,16 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "DailyCheckSchedule": "0 0 5 * * *",
+    "Link__ShopDomain": "example-store.myshopify.com",
+    "Link__ShopifyClientId": "demo-client-id",
+    "Link__ShopifyClientSecret": "demo-secret-for-the-stand-in-shop",
+    "Link__ShopBaseUrl": "http://localhost:5080/shop",
+    "Link__AccountingBaseUrl": "http://localhost:5080/accounting",
+    "Link__AccountingApiKey": "demo-accounting-key",
+    "Link__RetryDelays": "00:00:05,00:00:10,00:00:15",
+    "Link__DailyCheckGrace": "00:00:00"
+  }
+}
